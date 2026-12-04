@@ -15,7 +15,7 @@ I build robots and the software that teaches them. Most of my recent work turns 
 
 ---
 
-## 🦾 Featured projects
+## Featured projects
 
 ### Vision-Language-Action policy on a real xArm 7
 **[IXN-Project-Team-Extensify](https://github.com/ItzSmudge/IXN-Project-Team-Extensify)** · *UCL IXN industry project with Extend Robotics*
@@ -67,7 +67,7 @@ This is the simulation half of the project. You teleoperate any arm in MuJoCo, r
 
 ---
 
-## 🔬 More projects
+## More projects
 
 <table>
   <tr>
@@ -101,7 +101,7 @@ This is the simulation half of the project. You teleoperate any arm in MuJoCo, r
 
 ---
 
-## 🛠️ Toolbox
+## Toolbox
 
 <p>
   <a href="https://docs.python.org/3/"><img src="https://skillicons.dev/icons?i=python&theme=dark" alt="Python" title="Python" width="48"></a>
