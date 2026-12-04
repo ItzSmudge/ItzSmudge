@@ -20,18 +20,32 @@ I build robots and the software that teaches them. Most of my recent work turns 
 ### Vision-Language-Action policy on a real xArm 7
 **[IXN-Project-Team-Extensify](https://github.com/ItzSmudge/IXN-Project-Team-Extensify)** · *UCL IXN industry project with Extend Robotics*
 
-<p align="center">
-  <img src="assets/ixn-xarm7-demo.gif" alt="xArm 7 picking up a cylinder and inserting it into a slot, seen from the static camera and the wrist camera" width="640"><br>
-  <sub>A demonstration episode from our dataset, shown from the static camera and the wrist camera.</sub>
-</p>
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/ixn-act-rollout.gif" alt="Trained ACT policy autonomously picking a cylinder and inserting it into a slot on a real xArm 7" width="100%"><br>
+      <sub><b>Trained ACT policy</b> running autonomously (1.5× speed)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/ixn-groot-rollout.gif" alt="Fine-tuned NVIDIA GR00T N1.5 policy autonomously picking a cylinder and inserting it into a slot on a real xArm 7" width="100%"><br>
+      <sub><b>Fine-tuned GR00T N1.5</b> running autonomously (1.5× speed)</sub>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center">
+      <img src="assets/ixn-xarm7-demo.gif" alt="Teleoperated demonstration from the training dataset, seen from the static camera and the wrist camera" width="640"><br>
+      <sub>A teleoperated training demonstration, shown from the static camera and the wrist camera.</sub>
+    </td>
+  </tr>
+</table>
 
-We fine-tuned **SmolVLA** so a real **xArm 7** with a 2-finger gripper can pick up a cylinder and place it in a slot.
+We trained policies that let a real **xArm 7** with a 2-finger gripper pick up a cylinder and insert it into a slot, with no human input at run time.
 
 - **Data:** we recorded and curated teleoperated demonstrations from two cameras (static and wrist). The pipeline trims and pads each episode, then labels and validates it in **LeRobot** format before upload to **Hugging Face**.
-- **Training:** SmolVLA was fine-tuned on UCL's remote RTX GPU workstations, with an **ACT** baseline for comparison.
+- **Policies:** we trained **ACT** and fine-tuned **NVIDIA GR00T N1.5** and **SmolVLA** on UCL's remote RTX GPU workstations.
 - **Deployment:** an inference server sends the policy's actions to a robot client that drives the arm.
 
-`Python` `PyTorch` `LeRobot` `SmolVLA` `Hugging Face` `FFmpeg`
+`Python` `PyTorch` `LeRobot` `GR00T N1.5` `ACT` `SmolVLA` `Hugging Face`
 
 <br>
 
@@ -39,7 +53,7 @@ We fine-tuned **SmolVLA** so a real **xArm 7** with a 2-finger gripper can pick 
 **[robot-arm-simulator](https://github.com/ItzSmudge/robot-arm-simulator)**
 
 <p align="center">
-  <img src="assets/arm-sim-grid.gif" alt="Four different arm and gripper combinations performing the same pick-and-place task in MuJoCo" width="720">
+  <img src="assets/arm-sim-grid.gif" alt="xArm7, UR5e and Franka Panda rigs performing the same pick-and-place task in MuJoCo" width="720">
 </p>
 
 This is the simulation half of the project. You teleoperate any arm in MuJoCo, render up to four camera views, and record demonstrations to Parquet, ready for VLA training.
@@ -67,16 +81,6 @@ This is the simulation half of the project. You teleoperate any arm in MuJoCo, r
       <code>MATLAB</code> <code>Numerical methods</code> <code>General relativity</code>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/ItzSmudge/Grasp-Classification-Pipeline">
-        <img src="https://raw.githubusercontent.com/ItzSmudge/Grasp-Classification-Pipeline/main/src/results_TwoFinger_Cylinder.png" alt="Confusion matrix, accuracy and feature importance for grasp classification" width="100%">
-      </a>
-      <h3><a href="https://github.com/ItzSmudge/Grasp-Classification-Pipeline">Grasp Planning &amp; Classification</a></h3>
-      Samples grasp poses around objects in PyBullet for 2- and 3-finger grippers and simulates each grasp to label it a success or failure. It then trains and tunes five classifiers (LR, SVM, Random Forest, Gradient Boosting, MLP) to predict which grasps will work.<br>
-      <code>Python</code> <code>PyBullet</code> <code>scikit-learn</code>
-    </td>
-  </tr>
-  <tr>
-    <td colspan="2" valign="top">
       <h3><a href="https://github.com/ItzSmudge/UCL-Robotics-Challenge">PAXTON: Autonomous Obstacle-Course Robot</a></h3>
       Built by Team 404 for the UCL Robotics &amp; AI Year 1 Challenge. The wheels change shape on their own for rough terrain, it combines Ackermann steering with differential drive, and a servo-actuated gripper hooks onto the zipline and lava-pit crossings. The control software includes PID line following, crossroad handling, IR wall following and a WiFi kill switch.<br>
       <code>Arduino / C++</code> <code>PID control</code> <code>Sensor fusion</code>
@@ -100,7 +104,18 @@ This is the simulation half of the project. You teleoperate any arm in MuJoCo, r
 ## 🛠️ Toolbox
 
 <p>
-  <img src="https://skillicons.dev/icons?i=python,cpp,c,pytorch,ros,arduino,docker,linux,git&theme=dark" alt="Python, C++, C, PyTorch, ROS, Arduino, Docker, Linux, Git">
+  <a href="https://docs.python.org/3/"><img src="https://skillicons.dev/icons?i=python&theme=dark" alt="Python" title="Python" width="48"></a>
+  <a href="https://en.cppreference.com/w/cpp"><img src="https://skillicons.dev/icons?i=cpp&theme=dark" alt="C++" title="C++" width="48"></a>
+  <a href="https://en.cppreference.com/w/c"><img src="https://skillicons.dev/icons?i=c&theme=dark" alt="C" title="C" width="48"></a>
+  <a href="https://pytorch.org/docs/stable/"><img src="https://skillicons.dev/icons?i=pytorch&theme=dark" alt="PyTorch" title="PyTorch" width="48"></a>
+  <a href="https://docs.ros.org/en/humble/"><img src="https://skillicons.dev/icons?i=ros&theme=dark" alt="ROS 2" title="ROS 2" width="48"></a>
+  <a href="https://docs.arduino.cc/"><img src="https://skillicons.dev/icons?i=arduino&theme=dark" alt="Arduino" title="Arduino" width="48"></a>
+  <a href="https://www.mathworks.com/help/matlab/"><img src="https://skillicons.dev/icons?i=matlab&theme=dark" alt="MATLAB" title="MATLAB" width="48"></a>
+  <a href="https://docs.opencv.org/4.x/"><img src="https://skillicons.dev/icons?i=opencv&theme=dark" alt="OpenCV" title="OpenCV" width="48"></a>
+  <a href="https://scikit-learn.org/stable/"><img src="https://skillicons.dev/icons?i=sklearn&theme=dark" alt="scikit-learn" title="scikit-learn" width="48"></a>
+  <a href="https://docs.docker.com/"><img src="https://skillicons.dev/icons?i=docker&theme=dark" alt="Docker" title="Docker" width="48"></a>
+  <a href="https://www.kernel.org/doc/html/latest/"><img src="https://skillicons.dev/icons?i=linux&theme=dark" alt="Linux" title="Linux" width="48"></a>
+  <a href="https://git-scm.com/doc"><img src="https://skillicons.dev/icons?i=git&theme=dark" alt="Git" title="Git" width="48"></a>
 </p>
 
-**Also:** MuJoCo · PyBullet · LeRobot · Hugging Face · MATLAB · scikit-learn · OpenCV
+**Also:** [MuJoCo](https://mujoco.readthedocs.io/) · [LeRobot](https://huggingface.co/docs/lerobot) · [GR00T](https://github.com/NVIDIA/Isaac-GR00T) · [Hugging Face](https://huggingface.co/docs)
