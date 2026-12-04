@@ -1,45 +1,106 @@
-### Hello world! 👋 I'm Helitha. I'm a student interested in computers and tech.
+<h1 align="center">Hi, I'm Helitha 👋</h1>
 
-🔭 I’m currently working on building utility programs for Windows
-
-🌱 I’m currently learning about pen testing and networking
-
-📖 Doing an undergraduate course in robotics and AI
-
-💬 Ask me about operating systems and ethical hacking
-
-📫 How to reach me: LinkedIn profile link below
-
-[![Top Langs](https://github-readme-stats.vercel.app/api/top-langs/?username=ItzSmudge)](https://github.com/anuraghazra/github-readme-stats)
-
-<h3>Tech Stack</h3>
-
-<p>
-<a  href="https://www.python.org"  target="_blank"  rel="noreferrer">  <img  src="https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg"  alt="python"  width="40"  height="40"/>  </a>
-<a  href="https://developer.mozilla.org/en-US/docs/Web/JavaScript"  target="_blank"  rel="noreferrer">  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg"  alt="javascript"  width="40"  height="40"/>  </a> 
-<a  href="https://www.w3schools.com/html/"  target="_blank"  rel="noreferrer">  <img  src="https://raw.githubusercontent.com/devicons/devicon/master/icons/html5/html5-original-wordmark.svg"  alt="html5"  width="40"  height="40"/>  </a> 
-<a  href="https://www.w3schools.com/css/"  target="_blank"  rel="noreferrer">  <img  src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original-wordmark.svg"  alt="css3"  width="40"  height="40"/>  </a>
-<a  href="https://www.w3schools.com/c/"  target="_blank"  rel="noreferrer">  <img  src="https://github.com/devicons/devicon/blob/master/icons/c/c-original.svg"  alt="css3"  width="40"  height="40"/>  </a>
-<a  href="https://in.mathworks.com/products/matlab.html"  target="_blank"  rel="noreferrer">  <img  src="https://github.com/devicons/devicon/blob/master/icons/matlab/matlab-original.svg"  alt="css3"  width="40"  height="40"/>  </a>
-<a  href="https://www.arduino.cc/"  target="_blank"  rel="noreferrer">  <img  src="https://github.com/devicons/devicon/blob/master/icons/arduino/arduino-original-wordmark.svg"  alt="css3"  width="40"  height="40"/>  </a>
-<a  href="https://rust-lang.org/"  target="_blank"  rel="noreferrer">  <img  src="https://github.com/devicons/devicon/blob/master/icons/rust/rust-original.svg"  alt="css3"  width="40"  height="40"/>  </a>
- <a  href="https://git-scm.com/"  target="_blank"  rel="noreferrer">  <img  src="https://github.com/devicons/devicon/blob/master/icons/git/git-original.svg"  alt="css3"  width="40"  height="40"/>  </a>
+<p align="center">
+  <b>MEng Robotics &amp; AI @ University College London</b><br>
+  Robot learning · simulation · control · embedded systems
 </p>
 
+<p align="center">
+  <!-- TODO: replace with your LinkedIn URL -->
+  <a href="https://www.linkedin.com/in/YOUR-LINKEDIN/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
+  <a href="https://github.com/ItzSmudge?tab=repositories"><img src="https://img.shields.io/badge/All_projects-181717?style=for-the-badge&logo=github&logoColor=white" alt="All projects"></a>
+</p>
 
+I build robots and the software that teaches them. Most of my recent work turns teleoperated demonstrations into data that a robot policy can learn from, across both MuJoCo simulation and real hardware.
 
-<!--
-**ItzSmudge/ItzSmudge** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+---
 
-Here are some ideas to get you started:
+## 🦾 Featured projects
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+### Vision-Language-Action policy on a real xArm 7
+**[IXN-Project-Team-Extensify](https://github.com/ItzSmudge/IXN-Project-Team-Extensify)** · *UCL IXN industry project with Extend Robotics*
 
+<p align="center">
+  <img src="assets/ixn-xarm7-demo.gif" alt="xArm 7 picking up a cylinder and inserting it into a slot, seen from the static camera and the wrist camera" width="640"><br>
+  <sub>A demonstration episode from our dataset, shown from the static camera and the wrist camera.</sub>
+</p>
+
+We fine-tuned **SmolVLA** so a real **xArm 7** with a 2-finger gripper can pick up a cylinder and place it in a slot.
+
+- **Data:** we recorded and curated teleoperated demonstrations from two cameras (static and wrist). The pipeline trims and pads each episode, then labels and validates it in **LeRobot** format before upload to **Hugging Face**.
+- **Training:** SmolVLA was fine-tuned on UCL's remote RTX GPU workstations, with an **ACT** baseline for comparison.
+- **Deployment:** an inference server sends the policy's actions to a robot client that drives the arm.
+
+`Python` `PyTorch` `LeRobot` `SmolVLA` `Hugging Face` `FFmpeg`
+
+<br>
+
+### Robot Arm Simulator: a multi-robot MuJoCo + ROS 2 data engine for VLA
+**[robot-arm-simulator](https://github.com/ItzSmudge/robot-arm-simulator)**
+
+<p align="center">
+  <img src="assets/arm-sim-grid.gif" alt="Four different arm and gripper combinations performing the same pick-and-place task in MuJoCo" width="720">
+</p>
+
+This is the simulation half of the project. You teleoperate any arm in MuJoCo, render up to four camera views, and record demonstrations to Parquet, ready for VLA training.
+
+- **Any arm, any end-effector:** scenes are assembled at runtime with `MjSpec.attach`. The xArm7, UR5e and Franka Panda work with an xArm gripper, a Robotiq 2F-85 or the 12-DOF xHand1. Adding a robot only needs a YAML config.
+- **6-DOF IK with orientation lock:** holds orientation to within 0.03°. **29/29** scripted pick-and-place on every gripper rig.
+- **Real-time 1 kHz physics** on about 0.6 CPU cores, with `/joint_states` published at a steady 150 Hz.
+- **Ground-truth task success**, automatic *approach → grasp → transport → place* subtask labels, and **domain randomisation that the seed alone reproduces**.
+
+`MuJoCo` `ROS 2 Humble` `Python` `Docker` `Parquet`
+
+---
+
+## 🔬 More projects
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/ItzSmudge/Black-Hole-Light-Path-Simulation">
+        <img src="https://raw.githubusercontent.com/ItzSmudge/Black-Hole-Light-Path-Simulation/main/blackhole_light_rays.gif" alt="Light rays bending around a black hole" width="100%">
+      </a>
+      <h3><a href="https://github.com/ItzSmudge/Black-Hole-Light-Path-Simulation">Black Hole Light Path Simulation</a></h3>
+      Traces photon paths in Schwarzschild spacetime by integrating the geodesic equations with Christoffel symbols. It shows gravitational lensing, photon capture and the photon sphere.<br>
+      <b>Graded 95%</b> · UCL Modelling &amp; Simulation<br>
+      <code>MATLAB</code> <code>Numerical methods</code> <code>General relativity</code>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/ItzSmudge/Grasp-Classification-Pipeline">
+        <img src="https://raw.githubusercontent.com/ItzSmudge/Grasp-Classification-Pipeline/main/src/results_TwoFinger_Cylinder.png" alt="Confusion matrix, accuracy and feature importance for grasp classification" width="100%">
+      </a>
+      <h3><a href="https://github.com/ItzSmudge/Grasp-Classification-Pipeline">Grasp Planning &amp; Classification</a></h3>
+      Samples grasp poses around objects in PyBullet for 2- and 3-finger grippers and simulates each grasp to label it a success or failure. It then trains and tunes five classifiers (LR, SVM, Random Forest, Gradient Boosting, MLP) to predict which grasps will work.<br>
+      <code>Python</code> <code>PyBullet</code> <code>scikit-learn</code>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <h3><a href="https://github.com/ItzSmudge/UCL-Robotics-Challenge">PAXTON: Autonomous Obstacle-Course Robot</a></h3>
+      Built by Team 404 for the UCL Robotics &amp; AI Year 1 Challenge. The wheels change shape on their own for rough terrain, it combines Ackermann steering with differential drive, and a servo-actuated gripper hooks onto the zipline and lava-pit crossings. The control software includes PID line following, crossroad handling, IR wall following and a WiFi kill switch.<br>
+      <code>Arduino / C++</code> <code>PID control</code> <code>Sensor fusion</code>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary><b>Other things I've built</b></summary>
+<br>
+
+- [**Inverted Pendulum Control System**](https://github.com/ItzSmudge/Inverted-Pendulum-Control-System): PID, LQR and swing-up control on an Arduino Giga cart, with an RK4 simulation and a SysML model
+- [**London MATLABATHON 2025**](https://github.com/ItzSmudge/London-MATLABATHON-2025): an ML fitness tracker that classifies activities from GPS and accelerometer data
+- [**terminal-space-game**](https://github.com/ItzSmudge/terminal-space-game): a space game in C with ncurses
+- [**MD5 Hash Decryption**](https://github.com/ItzSmudge/MD5-Hash-Decryption-Program-) · [**local-http-server**](https://github.com/ItzSmudge/local-http-server) · [**GUI Calculator**](https://github.com/ItzSmudge/Simple-Arithmetic-Calculator-with-GUI): early Python projects
+
+</details>
+
+---
+
+## 🛠️ Toolbox
+
+<p>
+  <img src="https://skillicons.dev/icons?i=python,cpp,c,pytorch,ros,arduino,docker,linux,git&theme=dark" alt="Python, C++, C, PyTorch, ROS, Arduino, Docker, Linux, Git">
+</p>
+
+**Also:** MuJoCo · PyBullet · LeRobot · Hugging Face · MATLAB · scikit-learn · OpenCV
